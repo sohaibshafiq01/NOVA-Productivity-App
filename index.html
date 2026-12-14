@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA | Personal Productivity</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                NOVA<span>.</span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-filter="all">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="#" class="nav-link" data-filter="today">
+                    <span>◷</span> Today
+                </a>
+
+                <a href="#" class="nav-link" data-filter="important">
+                    <span>✦</span> Important
+                </a>
+
+                <a href="#" class="nav-link" data-filter="completed">
+                    <span>✓</span> Completed
+                </a>
+            </nav>
+
+            <div class="sidebar-label category-label">CATEGORIES</div>
+
+            <div class="category-list">
+                <button class="category-btn" data-category="Work">
+                    <span class="category-dot work-dot"></span>
+                    Work
+                </button>
+
+                <button class="category-btn" data-category="Personal">
+                    <span class="category-dot personal-dot"></span>
+                    Personal
+                </button>
+
+                <button class="category-btn" data-category="Study">
+                    <span class="category-dot study-dot"></span>
+                    Study
+                </button>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-bottom-icon">✧</div>
+                <h3>Stay focused.</h3>
+                <p>Small steps lead to big achievements.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div class="welcome-text">
+                    <p class="date" id="currentDate">Loading date...</p>
+                    <h1>Good day, Sohaib <span>✦</span></h1>
+                    <p class="subtitle">
+                        Let's make today productive.
+                    </p>
+                </div>
+
+                <div class="profile-avatar">S</div>
+
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon purple-icon">▦</span>
+                    </div>
+                    <h2 id="totalTasks">0</h2>
+                    <p>All your tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon blue-icon">✓</span>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Tasks finished</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Remaining</span>
+                        <span class="stat-icon orange-icon">◷</span>
+                    </div>
+                    <h2 id="remainingTasks">0</h2>
+                    <p>Tasks to complete</p>
+                </div>
+
+            </section>
+
+
+            <!-- Progress Section -->
+            <section class="progress-card">
+
+                <div class="progress-info">
+                    <div>
+                        <h3>Daily Progress</h3>
+                        <p>Keep moving forward!</p>
+                    </div>
+
+                    <span id="progressPercent">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+
+            </section>
+
+
+            <!-- Task Management -->
+            <section class="tasks-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2 id="sectionTitle">My Tasks</h2>
+                        <p id="sectionSubtitle">Organize your day and get things done.</p>
+                    </div>
+
+                    <span class="task-count" id="taskCount">
+                        0 tasks
+                    </span>
+                </div>
+
+
+                <!-- Add Task Form -->
+                <form id="taskForm" class="task-form">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What needs to be done?"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <select id="taskCategory">
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                    </select>
+
+                    <select id="taskPriority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+                    <button type="submit" id="submitBtn">
+                        + Add Task
+                    </button>
+
+                </form>
+
+
+                <!-- Search and Filter -->
+                <div class="task-toolbar">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search your tasks..."
+                    >
+
+                    <select id="filterPriority">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Task List -->
+                <div id="taskList" class="task-list">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">✦</div>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task and start being productive.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>Designed & Built by Sohaib Shafiq</p>
+                <span>Make every day count.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+
+    
+</body>
+</html>
