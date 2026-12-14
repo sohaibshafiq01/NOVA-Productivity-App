@@ -13,6 +13,12 @@ A modern and interactive task management application designed to help you organi
 
 ---
 
+## 📸 Project Preview
+
+![NOVA Dashboard](screenshot.png)
+
+---
+
 ## ✦ About The Project
 
 NOVA is a personal productivity workspace built using HTML, CSS, and JavaScript. It provides a clean and modern dashboard that helps users manage everyday tasks, organize activities, and track their productivity.
@@ -76,6 +82,7 @@ NOVA-Productivity-App/
 ├── index.html
 ├── style.css
 ├── script.js
+├── screenshot.png
 └── README.md
 ```
 
